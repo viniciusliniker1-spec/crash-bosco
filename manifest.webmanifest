@@ -1,0 +1,21 @@
+{
+  "id": "./",
+  "name": "João Bosco: A Aventura Canina",
+  "short_name": "João Bosco",
+  "description": "Jogo de plataforma 3D com 30 fases, 5 chefões e poderes. Funciona sem internet.",
+  "lang": "pt-BR",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "display_override": ["fullscreen", "standalone"],
+  "orientation": "any",
+  "background_color": "#1f6fe0",
+  "theme_color": "#1f6fe0",
+  "categories": ["games", "entertainment"],
+  "icons": [
+    { "src": "assets/icones/icone-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icones/icone-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icones/icone-mascara-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "assets/icones/icone-mascara-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

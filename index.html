@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<title>João Bosco: A Aventura Canina</title>
+<meta name="claude:search" content="Jogo de plataforma 3D em corredores, no espírito dos clássicos de PS2. O jogador controla João Bosco, um cachorro caramelo de bandana vermelha que gira, desliza, dá barrigada e quebra caixas em 30 fases de seis mundos, com cinco chefes que liberam poderes, fugas, trenó, vagonete, voo e mergulho.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="description" content="Jogo de plataforma 3D do João Bosco: 30 fases, 5 chefões e poderes. Instala no celular e funciona sem internet.">
+<meta name="theme-color" content="#1f6fe0">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="João Bosco">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="64x64" href="assets/icones/favicon-64.png"><link rel="apple-touch-icon" href="assets/icones/apple-touch-icon.png">
+<link rel="preload" href="assets/fontes/lilita-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Lilita One";font-weight:400;font-display:swap;src:url(assets/fontes/lilita-one-latin-ext-400-normal.woff2) format("woff2");unicode-range:U+0100-02FF,U+1E00-1EFF}
+@font-face{font-family:"Lilita One";font-weight:400;font-display:swap;src:url(assets/fontes/lilita-one-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+20AC}
+@font-face{font-family:Nunito;font-weight:700;font-display:swap;src:url(assets/fontes/nunito-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:Nunito;font-weight:900;font-display:swap;src:url(assets/fontes/nunito-latin-900-normal.woff2) format("woff2")}
+</style>
+<style>
+:root{--ouro:#ffc62e;--mad:#8a4b1f;--mad2:#5a2c10;--esc:#2b1206;--creme:#fff3d6;--sa:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px);--sl:env(safe-area-inset-left,0px);--sr:env(safe-area-inset-right,0px)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+html,body{margin:0;height:100%;overflow:hidden;background:#1f6fe0;color:var(--creme);font:700 16px/1.4 Nunito,system-ui,sans-serif;touch-action:none;overscroll-behavior:none}
+canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+h1,h2,h3,.big,button,.ct{font-family:"Lilita One",Nunito,sans-serif;font-weight:400}
+button{font-size:19px;color:var(--ouro);background:repeating-linear-gradient(178deg,#0000 0 9px,#2b120633 9px 11px),linear-gradient(#a8622c,#74401a);border:3px solid var(--esc);border-radius:9px 12px 8px 13px;padding:9px 20px;min-height:48px;box-shadow:0 4px 0 var(--esc),inset 0 2px 0 #e0a060;cursor:pointer;touch-action:manipulation;text-shadow:0 2px 0 var(--esc)}
+button:active{transform:translateY(3px);box-shadow:0 1px 0 var(--esc)}button:disabled{opacity:.35}
+button.b2{color:var(--creme);background:repeating-linear-gradient(178deg,#0000 0 9px,#2b120633 9px 11px),linear-gradient(#7d4a26,#56300f)}
+button.red{color:#fff;background:linear-gradient(#e8503a,#a81f18)}
+button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+[hidden]{display:none!important}
+.out{text-shadow:0 2px 0 var(--esc),2px 0 0 var(--esc),-2px 0 0 var(--esc),0 -2px 0 var(--esc),0 4px 6px #0007}
+.scr{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:calc(16px + var(--sa)) calc(16px + var(--sr)) calc(16px + var(--sb)) calc(16px + var(--sl));z-index:20}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<canvas id="c"></canvas>
+<style>
+#hud{position:fixed;inset:0;pointer-events:none;z-index:7}
+.ct{display:flex;align-items:center;gap:8px;font-size:clamp(23px,3vmin + 9px,36px);color:var(--ouro);font-variant-numeric:tabular-nums}.ct svg{width:1.3em;height:1.3em;filter:drop-shadow(0 2px 0 var(--esc))}
+#tl{position:absolute;left:calc(14px + var(--sl));top:calc(10px + var(--sa));display:grid;gap:3px}#face{width:50px;height:50px;border-radius:50%;border:3px solid var(--ouro);box-shadow:0 0 0 2px var(--esc);background:url(assets/joao.jpg) center/cover}
+#tr{position:absolute;right:calc(14px + var(--sr));top:calc(10px + var(--sa));display:grid;justify-items:end;gap:4px}#pz{pointer-events:auto;width:46px;height:46px;min-height:0;padding:0;border-radius:50%;display:grid;place-items:center}
+#hm{transition:opacity .3s}#zm{display:flex;gap:4px}#zm svg{width:30px;height:28px;opacity:.28;filter:grayscale(1);stroke:#08302c;stroke-width:4;paint-order:stroke;transition:.25s}#zm svg.on{opacity:1;filter:none;transform:scale(1.08)}#sbar{width:140px;height:16px;border-radius:7px;border:3px solid #fff;box-shadow:0 0 0 2px var(--esc),0 0 14px #60ffe0;background:var(--esc);overflow:hidden}#sbar i{display:block;height:100%;background:linear-gradient(90deg,#30e0c8,#ffe060)}
+#boss{position:absolute;left:50%;top:calc(12px + var(--sa));transform:translateX(-50%);width:min(420px,46vw);text-align:center}#boss b{font:400 clamp(17px,4vmin,24px) "Lilita One",sans-serif}#bb{height:18px;border-radius:6px;background:#160a08;border:3px solid #e8e0d0;overflow:hidden;box-shadow:0 0 0 2px var(--esc)}#bb i{display:block;height:100%;background:linear-gradient(#ff7a6a,#d0141c 55%);transition:width .35s}
+@media(max-aspect-ratio:1/1){#boss{top:calc(112px + var(--sa));width:min(420px,78vw)}}
+#toast{position:absolute;left:50%;top:21%;transform:translateX(-50%);text-align:center;width:92vw;transition:opacity .3s;opacity:0}#toast .big{font-size:clamp(32px,8vmin,62px);line-height:1.05;color:var(--ouro)}#toast span{font-size:clamp(16px,2.8vmin,21px)}
+#hint{position:absolute;left:50%;bottom:calc(26px + var(--sb));transform:translateX(-50%);background:linear-gradient(#8a4b1ff2,#5a2c10f2);border:3px solid var(--esc);border-radius:12px;padding:8px 18px;text-align:center;box-shadow:inset 0 2px 0 #d08a4a;max-width:92vw}#hint b{display:block;font:400 22px/1.15 "Lilita One",sans-serif;color:var(--ouro)}.tc #hint{bottom:auto;top:calc(76px + var(--sa))}@media(max-aspect-ratio:1/1){.tc #hint{top:calc(184px + var(--sa))}}
+.ic{width:26px;height:26px;margin:2px 3px -4px}#tm{position:absolute;left:50%;top:calc(12px + var(--sa));transform:translateX(-50%);font:400 38px "Lilita One",sans-serif}
+#nav{position:absolute;left:50%;top:calc(12px + var(--sa));transform:translateX(-50%);display:flex;align-items:center;gap:10px;pointer-events:auto}#nav button{width:46px;height:46px;min-height:0;padding:0;font-size:24px}#wn{font:400 clamp(18px,4.4vmin,30px)/1.05 "Lilita One",sans-serif;text-align:center;width:min(260px,34vw)}
+@media(max-aspect-ratio:1/1){#nav{top:calc(122px + var(--sa))}#wn{width:46vw}}
+#pad{position:fixed;inset:0;z-index:6;pointer-events:none}#jz{position:absolute;left:0;top:28%;bottom:0;width:46%;pointer-events:auto;touch-action:none}
+.bt{position:absolute;width:var(--w);height:var(--w);border-radius:50%;border:3px solid #fff9;background:radial-gradient(circle at 35% 26%,#fff6,#0000 46%),var(--k);display:grid;place-items:center;pointer-events:auto;touch-action:none;box-shadow:0 4px 10px #0006;opacity:.88;font:400 14px "Lilita One",sans-serif;color:#fff;text-shadow:0 1px 3px #000b}.bt svg{width:46%;height:46%;margin-bottom:-8px}.bt.on{transform:scale(.9);opacity:1}.bt.lock{border-color:var(--ouro);box-shadow:0 0 16px var(--ouro)}
+#bj{--w:86px;--k:#2f9a3ad8;right:calc(20px + var(--sr));bottom:calc(24px + var(--sb))}#bs{--w:80px;--k:#d02c2cd8;right:calc(114px + var(--sr));bottom:calc(20px + var(--sb))}#bc{--w:72px;--k:#2a68d0d8;right:calc(28px + var(--sr));bottom:calc(120px + var(--sb))}#bb2{--w:64px;--k:#d08a10d8;right:calc(112px + var(--sr));bottom:calc(112px + var(--sb))}#bt{--w:58px;--k:#8a3ac8d8;right:calc(34px + var(--sr));bottom:calc(202px + var(--sb))}
+#js{position:absolute;width:124px;height:124px;left:calc(22px + var(--sl));bottom:calc(26px + var(--sb));border-radius:50%;background:#ffffff1f;border:3px solid #fff7;pointer-events:none}#js i{position:absolute;left:50%;top:50%;width:56px;height:56px;margin:-28px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff0b8,#ffb62a);border:3px solid var(--esc)}
+#fade{position:fixed;inset:0;background:#1a0a04;opacity:0;pointer-events:none;z-index:15;transition:opacity .3s}
+</style>
+<div id="hud" hidden>
+  <div id="tl"><div class="ct out"><div id="face"></div><span>x</span><span id="hl">5</span></div><div id="zm" aria-label="Zuns: junte 3 para a fusão"><svg viewBox="8 4 120 112"><path d="M58 62Q30 60 14 20 52 22 72 52Z" fill="#c8fff4"/><path d="M50 78 18 104 40 100 44 114 66 88Z" fill="#0f8f84"/><path d="M48 74Q58 50 82 46 90 34 100 42 104 50 96 56 92 86 62 94 46 90 48 74Z" fill="#18c8b4"/><path d="M78 60Q92 60 94 56 92 76 74 82Z" fill="#ff5a8a"/><path d="M99 44 124 38 101 51Z" fill="#40282e"/><path d="M66 60Q58 26 84 8 92 36 80 58Z" fill="#eafffa"/></svg><svg viewBox="8 4 120 112"><path d="M58 62Q30 60 14 20 52 22 72 52Z" fill="#c8fff4"/><path d="M50 78 18 104 40 100 44 114 66 88Z" fill="#0f8f84"/><path d="M48 74Q58 50 82 46 90 34 100 42 104 50 96 56 92 86 62 94 46 90 48 74Z" fill="#18c8b4"/><path d="M78 60Q92 60 94 56 92 76 74 82Z" fill="#ff5a8a"/><path d="M99 44 124 38 101 51Z" fill="#40282e"/><path d="M66 60Q58 26 84 8 92 36 80 58Z" fill="#eafffa"/></svg><svg viewBox="8 4 120 112"><path d="M58 62Q30 60 14 20 52 22 72 52Z" fill="#c8fff4"/><path d="M50 78 18 104 40 100 44 114 66 88Z" fill="#0f8f84"/><path d="M48 74Q58 50 82 46 90 34 100 42 104 50 96 56 92 86 62 94 46 90 48 74Z" fill="#18c8b4"/><path d="M78 60Q92 60 94 56 92 76 74 82Z" fill="#ff5a8a"/><path d="M99 44 124 38 101 51Z" fill="#40282e"/><path d="M66 60Q58 26 84 8 92 36 80 58Z" fill="#eafffa"/></svg></div><div id="sbar" hidden><i></i></div></div>
+  <div id="tm" class="out" hidden></div>
+  <div id="nav" hidden><button id="wp" aria-label="Mundo anterior">‹</button><div id="wn" class="out"></div><button id="wx" aria-label="Próximo mundo">›</button></div>
+  <div id="tr"><div class="ct out"><svg viewBox="0 0 32 32"><path d="M10 13 20 23a5 5 0 1 0 6-2 5 5 0 1 0-4-6L15 8a5 5 0 1 0-6-2 5 5 0 1 0 1 7z" transform="translate(0 1)" fill="#ffd76a" stroke="#2b1206" stroke-width="2"/></svg><span id="hb">0</span></div>
+    <div class="ct out" id="hcw" style="font-size:22px"><svg viewBox="0 0 32 32"><path d="M4 4h24v24H4z" fill="#c98d45" stroke="#2b1206" stroke-width="2.4"/><path d="M8 8h16v16H8zM8 8l16 16M24 8 8 24" fill="none" stroke="#6a3510" stroke-width="2.6"/></svg><span id="hc">0/0</span><svg id="hm" viewBox="0 0 32 32"><circle cx="16" cy="17" r="11" fill="#ffc83a" stroke="#2b1206" stroke-width="2.2"/><g fill="#e03048"><ellipse cx="16" cy="20" rx="5" ry="4"/><circle cx="10" cy="15" r="2"/><circle cx="14" cy="12" r="2"/><circle cx="18" cy="12" r="2"/><circle cx="22" cy="15" r="2"/></g></svg></div>
+    <button id="pz" aria-label="Pausar"><svg width="18" height="18" viewBox="0 0 18 18" fill="#ffc62e"><rect x="2" y="1" width="5" height="16" rx="1.5"/><rect x="11" y="1" width="5" height="16" rx="1.5"/></svg></button></div>
+  <div id="boss" hidden><b class="out" id="bn"></b><div id="bb"><i></i></div></div>
+  <div id="toast"><div class="big out"></div><span class="out"></span></div><div id="hint" hidden></div>
+</div>
+<div id="pad" hidden><div id="jz"></div><div id="js"><i></i></div>
+  <div class="bt" id="bj"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V5M5 11l7-7 7 7"/></svg>Pulo</div>
+  <div class="bt" id="bs"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-3-6M18 2v5h-5"/></svg>Giro</div>
+  <div class="bt" id="bc"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v13M6 12l6 6 6-6M4 21h16"/></svg>Agachar</div>
+  <div class="bt" id="bb2"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M4 9v6M9 7a7 7 0 0 1 0 10M14 4a11 11 0 0 1 0 16"/></svg>Latir</div>
+  <div class="bt" id="bt"><svg viewBox="0 0 24 24" fill="#fff"><path d="M13 2 5 14h6l-1 8 9-13h-7z"/></svg>Turbo</div>
+</div>
+<div id="fade"></div>
+<style>
+#title{justify-content:space-between;align-items:flex-start;pointer-events:none}#logo{width:min(600px,92vw,calc(58vh*2));filter:drop-shadow(0 8px 12px #0006)}#tbtn{display:flex;flex-direction:column;gap:10px;pointer-events:auto;margin:0 0 1vh 2vw}#tbtn button{min-width:210px;font-size:24px;text-align:left}#tbtn button:nth-child(odd){transform:rotate(-1deg)}#tbtn button:nth-child(even){transform:rotate(.8deg) translateX(5px)}
+@media(max-aspect-ratio:1/1){#title{align-items:center}#tbtn{margin:0;align-items:center}#tbtn button{text-align:center}}@media(max-height:480px){#logo{width:min(46vw,90vh)}#tbtn{display:grid;grid-template-columns:auto auto}#tbtn button{min-width:150px;font-size:20px}}
+#load{background:radial-gradient(circle at 50% 36%,var(--l1,#62b4f5),var(--l2,#1f6fe0) 75%);z-index:30;text-align:center;gap:8px}#load .p{width:min(180px,34vmin);aspect-ratio:1;border-radius:50%;border:6px solid var(--ouro);box-shadow:0 0 0 4px var(--esc),0 12px 26px #0006;object-fit:cover}#load h2{font-size:clamp(32px,7vmin,60px);margin:6px 0 0;line-height:1.05;color:var(--ouro)}#load p{margin:0;max-width:36ch;text-shadow:0 1px 4px #000a}
+#bar{width:min(340px,76vw);height:20px;border-radius:8px;border:3px solid var(--creme);background:var(--esc);overflow:hidden;margin-top:8px}#bar i{display:block;height:100%;width:0;background:linear-gradient(#ffe08a,#ffab1f)}
+.dim{background:#1a0a04a6}#pn{background:repeating-linear-gradient(179deg,#0000 0 46px,#2b120640 46px 49px),linear-gradient(#8a4b1f,#5a2c10);border:4px solid var(--esc);border-radius:16px;box-shadow:inset 0 3px 0 #d08a4a,0 8px 0 var(--esc),0 20px 50px #0008;padding:18px 20px 22px;width:min(560px,100%);max-height:100%;overflow-y:auto;touch-action:pan-y;-webkit-overflow-scrolling:touch}
+#pn h2{margin:0 0 10px;font-size:32px;line-height:1.1;color:var(--ouro);text-align:center;text-shadow:0 3px 0 var(--esc)}#pn h3{margin:14px 0 4px;font-size:21px;color:var(--ouro)}#pn p{margin:0 0 10px}.mid{text-align:center}.big-ic{text-align:center}.big-ic .ic{width:46px;height:46px}
+.row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:12px}.col{display:grid;gap:9px;width:min(340px,100%);margin:12px auto 0}
+.lr{display:flex;align-items:center;gap:8px;padding:4px 0}.lr .ln{flex:1;text-align:left;font-size:17px;padding:6px 12px;min-height:44px}.lr .sm{font-size:14px;padding:6px 10px;min-height:44px}.lr>span:nth-child(2){white-space:nowrap}.lk{flex:1;color:#e6c8a4;font-size:15px}
+.lv{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 10px;padding:8px 0;border-top:2px solid #2b120660}.lv b{font:400 19px "Lilita One",sans-serif}.lv>span:last-child{font-size:15px;grid-column:1/-1}.lv .pc{color:var(--ouro)}.lv.off{opacity:.62}
+.st{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:17px;align-items:baseline}.st b{color:var(--ouro);font:400 21px "Lilita One",sans-serif;text-align:right}.pow{background:#2b120680;border-radius:12px;padding:4px 14px 6px;margin-bottom:12px}
+label.s{display:grid;grid-template-columns:90px 1fr;align-items:center;gap:10px;min-height:44px}input[type=range]{width:100%;accent-color:var(--ouro);height:34px;touch-action:pan-x}.sw{width:48px;height:48px;border-radius:50%;padding:0;min-height:0}.sw.on{outline:4px solid #fff}
+.keys{display:grid;grid-template-columns:auto 1fr;gap:5px 14px;font-size:15px}.keys b{color:var(--ouro);font:400 16px "Lilita One",sans-serif}
+</style>
+<div id="title" class="scr" hidden><img id="logo" src="assets/logo.webp" alt="João Bosco: A Aventura Canina"><div id="tbtn"></div></div>
+<div id="menu" class="scr dim" hidden><div id="pn"></div></div>
+<div id="load" class="scr"><img class="p" src="assets/joao.jpg" alt=""><h2 class="out" id="ln">João Bosco</h2><p id="lt">Preparando a aventura…</p><div id="bar"><i></i></div></div>
+<div id="pwa" class="scr dim" hidden><div class="caixa"><h2></h2><p></p><button>Entendi</button></div></div>
+<style>#pwa{z-index:40}#pwa .caixa{background:linear-gradient(#8a4b1f,#5a2c10);border:4px solid var(--esc);border-radius:16px;box-shadow:inset 0 3px 0 #d08a4a,0 8px 0 var(--esc);padding:18px 20px 22px;width:min(420px,100%);text-align:center}#pwa h2{margin:0 0 8px;font-size:28px;color:var(--ouro);text-shadow:0 3px 0 var(--esc)}#pwa p{margin:0 0 16px}</style>
+<script src="js/pwa.js"></script>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+<script type="module">
+if (matchMedia('(pointer:coarse)').matches) document.body.classList.add('tc');
+import('./js/game.js').catch(e => { document.getElementById('lt').textContent = 'Não consegui carregar o motor 3D. Abra uma vez com internet para o jogo se guardar no aparelho.'; console.error(e); });
+</script>
+</body></html>
